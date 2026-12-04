@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>排列组合思维导图 · 高中数学计数原理</title>
+<style>
+  :root{
+    --bg:#f5f3ee;
+    --paper:#ffffff;
+    --ink:#172033;
+    --ink-2:#334155;
+    --muted:#687385;
+    --line:#e6e0d4;
+    --gold:#b98a2e;
+    --gold-soft:#d9b364;
+    --spine:#ddd6c8;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1100px 620px at 82% -8%, rgba(37,99,235,.075), transparent 60%),
+      radial-gradient(900px 540px at -8% 28%, rgba(219,39,119,.05), transparent 58%),
+      radial-gradient(700px 500px at 50% 108%, rgba(5,150,105,.045), transparent 60%),
+      radial-gradient(rgba(23,32,51,.06) 1px, transparent 1.2px);
+    background-size:auto,auto,auto,24px 24px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  ::selection{background:#f0d9a8;color:#172033;}
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:52px 28px 80px;
+    position:relative;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:6px 0 36px;}
+
+  .eyebrow{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10.5px;
+    letter-spacing:.30em;
+    color:#9a7b3f;
+    text-indent:.30em;
+  }
+
+  .hero h1{
+    margin:16px 0 0;
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    font-size:clamp(46px,7vw,72px);
+    line-height:1.08;
+    letter-spacing:.10em;
+    text-indent:.10em;
+    font-weight:700;
+    color:#162033;
+  }
+
+  .title-rule{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    color:#9a7b3f;
+    font-size:12px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+  }
+
+  .title-rule::before,
+  .title-rule::after{
+    content:"";
+    width:clamp(30px,8vw,72px);
+    height:1px;
+    background:linear-gradient(90deg,transparent,#c9b47e);
+  }
+
+  .title-rule::after{
+    background:linear-gradient(90deg,#c9b47e,transparent);
+  }
+
+  .subtitle{
+    margin:18px 0 0;
+    font-size:14px;
+    letter-spacing:.12em;
+    color:#687385;
+  }
+
+  .stats{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:22px;
+  }
+
+  .stat{
+    font-size:12px;
+    color:#5f6b7d;
+    background:rgba(255,255,255,.68);
+    border:1px solid #e7e1d5;
+    border-radius:999px;
+    padding:6px 13px;
+    letter-spacing:.02em;
+  }
+
+  .stat b{
+    color:#1b2638;
+    font-weight:600;
+    margin-right:2px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  /* ---------- Control bar ---------- */
+  .control{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 14px;
+    border:1px solid rgba(220,213,199,.75);
+    background:rgba(255,255,255,.62);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-radius:16px;
+    margin-bottom:30px;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 11px;
+    border:1px solid #e5dfd3;
+    background:rgba(255,255,255,.72);
+    border-radius:999px;
+    font-size:12px;
+    color:#4a5567;
+    text-decoration:none;
+    transition:border-color .2s ease,color .2s ease,background .2s ease,transform .2s ease;
+  }
+
+  .chip:hover{
+    border-color:var(--c);
+    color:var(--c);
+    background:#fff;
+    transform:translateY(-1px);
+  }
+
+  .chip-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--c);
+    box-shadow:0 0 0 3px rgba(148,163,184,.14);
+  }
+
+  .actions{display:flex;gap:8px;flex:none;}
+
+  .btn{
+    appearance:none;
+    border:1px solid #dcd5c7;
+    background:#fff;
+    color:#3d4a5c;
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:12px;
+    font-weight:500;
+    font-family:inherit;
+    cursor:pointer;
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+
+  .btn:hover{border-color:var(--gold);color:#8a6a24;}
+
+  .btn.primary{background:#1b2638;border-color:#1b2638;color:#fff;}
+
+  .btn.primary:hover{background:#2a3952;border-color:#2a3952;color:#fff;}
+
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .to-top:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  /* ---------- Mind map ---------- */
+  .mindmap{max-width:1060px;margin:0 auto;}
+
+  .root-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .root{
+    position:relative;
+    min-width:280px;
+    padding:24px 52px 22px;
+    text-align:center;
+    border-radius:22px;
+    background:radial-gradient(120% 140% at 50% 0%,#2a3a55 0%,#182335 45%,#111a29 100%);
+    box-shadow:0 26px 60px rgba(17,26,41,.30),0 4px 12px rgba(17,26,41,.18);
+  }
+
+  .root::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    border:1px solid rgba(255,255,255,.13);
+    pointer-events:none;
+  }
+
+  .root::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:56px;
+    height:3px;
+    background:var(--gold-soft);
+    border-radius:0 0 3px 3px;
+  }
+
+  .root-kicker{
+    margin-bottom:9px;
+    font-size:9.5px;
+    letter-spacing:.34em;
+    text-indent:.34em;
+    color:var(--gold-soft);
+  }
+
+  .root-title{
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    font-size:38px;
+    line-height:1.1;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-indent:.14em;
+    color:#fff;
+  }
+
+  .root-sub{
+    margin-top:9px;
+    font-size:11.5px;
+    letter-spacing:.12em;
+    color:rgba(255,255,255,.55);
+  }
+
+  .root-line{
+    width:2px;
+    height:34px;
+    background:linear-gradient(180deg,#d8d1c2,#e6e0d3);
+  }
+
+  .branch{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);
+    align-items:stretch;
+  }
+
+  .branch .card{
+    grid-row:1;
+    width:100%;
+    max-width:500px;
+    align-self:start;
+    margin-bottom:26px;
+    scroll-margin-top:24px;
+  }
+
+  .branch.is-right .card{
+    grid-column:3;
+    justify-self:start;
+  }
+
+  .branch.is-left .card{
+    grid-column:1;
+    justify-self:end;
+  }
+
+  .branch:last-child .card{margin-bottom:0;}
+
+  .track{
+    position:relative;
+    grid-column:2;
+    grid-row:1;
+    align-self:stretch;
+  }
+
+  .track::before{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:2px;
+    transform:translateX(-50%);
+    background:var(--spine);
+  }
+
+  .branch:last-child .track::before{
+    background:linear-gradient(180deg,#ddd6c8 0%,#ddd6c8 62%,rgba(221,214,200,0) 100%);
+  }
+
+  .track .link{
+    position:absolute;
+    top:40px;
+    width:44px;
+    height:2px;
+    background:var(--c);
+    opacity:.45;
+  }
+
+  .branch.is-right .track .link{left:50%;}
+  .branch.is-left .track .link{right:50%;}
+
+  .track .dot{
+    position:absolute;
+    top:41px;
+    left:50%;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--c);
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 0 4px rgba(148,163,184,.16);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent);
+    z-index:2;
+  }
+
+  /* ---------- Cards ---------- */
+  .card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid #e9e3d6;
+    border-radius:18px;
+    box-shadow:0 14px 34px rgba(23,32,51,.055);
+    overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0 0 auto 0;
+    height:3px;
+    background:var(--c);
+    background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 22%,transparent));
+  }
+
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 22px 48px rgba(23,32,51,.10);
+    border-color:#ded6c5;
+  }
+
+  .card summary{
+    display:grid;
+    grid-template-columns:38px minmax(0,1fr) 12px;
+    grid-template-rows:auto auto;
+    column-gap:14px;
+    row-gap:4px;
+    align-items:start;
+    padding:21px 24px 17px;
+    list-style:none;
+    cursor:pointer;
+    user-select:none;
+  }
+
+  .card summary::-webkit-details-marker{display:none;}
+
+  .card summary:focus-visible{
+    outline:2px solid var(--c);
+    outline-offset:-3px;
+    border-radius:18px;
+  }
+
+  .idx{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.02em;
+    color:var(--c);
+    background:#f3f6fb;
+    background:color-mix(in srgb,var(--c) 10%,#fff);
+    border:1px solid #e4e9f1;
+    border-color:color-mix(in srgb,var(--c) 18%,#fff);
+  }
+
+  .card summary h2{
+    grid-column:2;
+    grid-row:1;
+    margin:0;
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    font-size:19.5px;
+    line-height:1.35;
+    letter-spacing:.02em;
+    font-weight:700;
+    color:var(--ink);
+  }
+
+  .tagline{
+    grid-column:2;
+    grid-row:2;
+    display:block;
+    margin:0;
+    font-size:12px;
+    letter-spacing:.03em;
+    color:var(--muted);
+  }
+
+  .chevron{
+    grid-column:3;
+    grid-row:1;
+    width:10px;
+    height:10px;
+    margin-top:14px;
+    margin-left:0;
+    border-right:2px solid #9aa3b2;
+    border-bottom:2px solid #9aa3b2;
+    transform:rotate(45deg);
+    transition:transform .25s ease;
+  }
+
+  details[open] .chevron{transform:rotate(-135deg);}
+
+  .card-body{
+    margin:0 24px 0 76px;
+    padding:16px 0 22px;
+    border-top:1px dashed #eee7da;
+  }
+
+  details[open] .card-body{
+    animation:reveal .24s ease both;
+  }
+
+  @keyframes reveal{
+    from{opacity:0;transform:translateY(-4px);}
+    to{opacity:1;transform:none;}
+  }
+
+  .points{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+
+  .points > li{
+    position:relative;
+    padding:9px 0 9px 18px;
+    font-size:13.5px;
+    line-height:1.72;
+    color:var(--ink-2);
+  }
+
+  .points > li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:18px;
+    width:6px;
+    height:6px;
+    border-radius:1px;
+    background:var(--c);
+    opacity:.7;
+    transform:rotate(45deg);
+  }
+
+  .points > li + li{border-top:1px dashed #f0ebe1;}
+
+  .points b{
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  .sub{
+    margin:6px 0 0;
+    padding:0;
+    list-style:none;
+  }
+
+  .sub li{
+    position:relative;
+    padding-left:14px;
+    font-size:13px;
+    line-height:1.72;
+    color:#5a6678;
+  }
+
+  .sub li + li{margin-top:3px;}
+
+  .sub li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.72em;
+    width:5px;
+    height:1.5px;
+    border-radius:1px;
+    background:#b8c0cc;
+    background:color-mix(in srgb,var(--c) 45%,#b8c0cc);
+  }
+
+  .f{
+    display:inline-block;
+    padding:0 5px;
+    font-family:"Cambria Math","Latin Modern Math","Times New Roman",Georgia,serif;
+    font-size:.96em;
+    line-height:1.5;
+    color:#243449;
+    background:#faf8f3;
+    border:1px solid #ece5d7;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+
+  .f sub,.f sup{font-size:.7em;}
+
+  /* ---------- Flow ---------- */
+  .flow{
+    max-width:900px;
+    margin:46px auto 0;
+    text-align:center;
+  }
+
+  .flow-title{
+    margin-bottom:14px;
+    font-size:11px;
+    letter-spacing:.30em;
+    text-indent:.30em;
+    color:#9a7b3f;
+  }
+
+  .flow-steps{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .step{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 13px;
+    font-size:12px;
+    color:#435063;
+    background:rgba(255,255,255,.72);
+    border:1px solid #e7e1d5;
+    border-radius:10px;
+  }
+
+  .step i{
+    display:grid;
+    place-items:center;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#1b2638;
+    color:#fff;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10px;
+    font-style:normal;
+  }
+
+  .arrow{color:#b8b0a0;font-size:13px;}
+
+  /* ---------- Takeaway ---------- */
+  .takeaway{
+    position:relative;
+    max-width:900px;
+    margin:46px auto 0;
+    padding:28px 34px;
+    overflow:hidden;
+    border-radius:20px;
+    background:linear-gradient(135deg,#1a2537,#223149);
+    box-shadow:0 22px 50px rgba(17,26,41,.22);
+    color:#fff;
+  }
+
+  .takeaway::after{
+    content:"";
+    position:absolute;
+    top:-60px;
+    right:-40px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(211,169,79,.22),transparent 70%);
+    pointer-events:none;
+  }
+
+  .takeaway-label{
+    margin-bottom:10px;
+    font-size:10px;
+    letter-spacing:.30em;
+    text-indent:.30em;
+    color:var(--gold-soft);
+  }
+
+  .takeaway p{
+    margin:0;
+    font-size:16px;
+    line-height:1.9;
+    letter-spacing:.03em;
+    color:rgba(255,255,255,.92);
+  }
+
+  .takeaway .sign{
+    margin-top:14px;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-align:right;
+    color:rgba(255,255,255,.45);
+  }
+
+  .note{
+    max-width:900px;
+    margin:16px auto 0;
+    text-align:center;
+    font-size:11.5px;
+    line-height:1.7;
+    color:#8a94a4;
+  }
+
+  /* ---------- Back to top ---------- */
+  .to-top{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:50;
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#1b2638;
+    color:#fff;
+    font-size:16px;
+    text-decoration:none;
+    box-shadow:0 10px 24px rgba(20,29,46,.25);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(8px);
+    transition:opacity .25s ease,visibility .25s ease,transform .25s ease,background .2s ease;
+  }
+
+  .to-top:hover{background:#2a3952;}
+
+  .to-top.show{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .page{padding:34px 16px 64px;}
+
+    .hero{padding-bottom:28px;}
+
+    .subtitle{font-size:12.5px;letter-spacing:.06em;}
+
+    .control{padding:10px;margin-bottom:22px;}
+
+    .legend{gap:6px;}
+
+    .chip{font-size:11px;padding:6px 9px;}
+
+    .mindmap{max-width:640px;}
+
+    .branch{display:block;}
+
+    .branch .card{
+      max-width:none;
+      margin-bottom:14px;
+    }
+
+    .track{display:none;}
+
+    .root{padding:22px 34px 20px;border-radius:18px;min-width:0;}
+
+    .root-title{font-size:30px;}
+
+    .root-line{height:22px;}
+
+    .card summary{
+      grid-template-columns:34px minmax(0,1fr) 12px;
+      column-gap:12px;
+      padding:18px 18px 15px;
+    }
+
+    .idx{width:34px;height:34px;border-radius:10px;font-size:11px;}
+
+    .card summary h2{font-size:17.5px;}
+
+    .card-body{
+      margin:0 18px 0 64px;
+      padding:14px 0 18px;
+    }
+
+    .points > li{font-size:13px;}
+
+    .sub li{font-size:12.5px;}
+
+    .f{white-space:normal;}
+
+    .takeaway{padding:24px 22px;}
+
+    .takeaway p{font-size:14.5px;line-height:1.85;}
+  }
+
+  @media (max-width:700px){
+    .arrow{display:none;}
+
+    .flow-steps{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+
+    .step{justify-content:flex-start;}
+  }
+
+  @media (max-width:480px){
+    .card-body{margin:0 18px;}
+
+    .stats{gap:8px;}
+
+    .stat{font-size:11px;padding:5px 10px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{margin:14mm;}
+
+    body{background:#fff;background-image:none;}
+
+    .page{max-width:none;padding:0;}
+
+    .control,.to-top,.flow{display:none;}
+
+    .hero{padding:0 0 20px;}
+
+    .hero h1{font-size:42px;}
+
+    .mindmap{max-width:none;}
+
+    .branch{display:block;}
+
+    .track{display:none;}
+
+    .branch .card{
+      max-width:none;
+      margin-bottom:10px;
+      box-shadow:none;
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    .card:hover{transform:none;}
+
+    .card-body{margin:0 18px;}
+
+    .chevron{display:none;}
+
+    .takeaway{box-shadow:none;break-inside:avoid;}
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">高中数学 · 计数原理</div>
+    <h1>排列组合</h1>
+    <div class="title-rule">思维导图</div>
+    <p class="subtitle">有序排列 · 无序组合 · 分类相加 · 分步相乘</p>
+    <div class="stats">
+      <span class="stat"><b>7</b>大知识模块</span>
+      <span class="stat"><b>9</b>种解题方法</span>
+      <span class="stat"><b>11</b>类易错提醒</span>
+    </div>
+  </header>
+
+  <div class="control">
+    <nav class="legend" aria-label="模块导航">
+      <a class="chip" href="#m01" style="--c:#2563eb"><span class="chip-dot"></span>01 计数原理</a>
+      <a class="chip" href="#m02" style="--c:#059669"><span class="chip-dot"></span>02 排列</a>
+      <a class="chip" href="#m03" style="--c:#7c3aed"><span class="chip-dot"></span>03 组合</a>
+      <a class="chip" href="#m04" style="--c:#ea580c"><span class="chip-dot"></span>04 解题方法</a>
+      <a class="chip" href="#m05" style="--c:#db2777"><span class="chip-dot"></span>05 典型题型</a>
+      <a class="chip" href="#m06" style="--c:#0891b2"><span class="chip-dot"></span>06 二项式定理</a>
+      <a class="chip" href="#m07" style="--c:#dc2626"><span class="chip-dot"></span>07 易错提醒</a>
+    </nav>
+    <div class="actions">
+      <button class="btn" type="button" id="expandAll">展开全部</button>
+      <button class="btn" type="button" id="collapseAll">收起全部</button>
+    </div>
+  </div>
+
+  <main class="mindmap">
+
+    <div class="root-wrap">
+      <div class="root">
+        <div class="root-kicker">核心主题</div>
+        <div class="root-title">排列组合</div>
+        <div class="root-sub">从计数原理到解题模型</div>
+      </div>
+      <div class="root-line" aria-hidden="true"></div>
+    </div>
+
+    <!-- 01 -->
+    <section class="branch is-right" id="m01" style="--c:#2563eb">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">01</span>
+            <h2>两个基本计数原理</h2>
+            <span class="tagline">分类相加 · 分步相乘</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>分类加法计数原理</b>
+                <ul class="sub">
+                  <li>完成一件事有 n 类方案，第 i 类有 m<sub>i</sub> 种方法，则 <span class="f">N = m<sub>1</sub> + m<sub>2</sub> + … + m<sub>n</sub></span></li>
+                  <li>特征：类与类<b>互斥</b>，任选一类即可独立完成</li>
+                  <li>关键词：分类、不重不漏、相加</li>
+                </ul>
+              </li>
+              <li><b>分步乘法计数原理</b>
+                <ul class="sub">
+                  <li>完成一件事需 n 个步骤，第 i 步有 m<sub>i</sub> 种方法，则 <span class="f">N = m<sub>1</sub> × m<sub>2</sub> × … × m<sub>n</sub></span></li>
+                  <li>特征：步与步<b>相依</b>，依次完成所有步骤才完成</li>
+                  <li>关键词：分步、缺一不可、相乘</li>
+                </ul>
+              </li>
+              <li><b>区别与联系</b>
+                <ul class="sub">
+                  <li>分类 → 加法；分步 → 乘法</li>
+                  <li>复杂问题：先分类，再在每一类中分步</li>
+                </ul>
+              </li>
+              <li><b>使用要点</b>
+                <ul class="sub">
+                  <li>先明确“完成什么事”</li>
+                  <li>分类标准统一，做到不重不漏</li>
+                  <li>分步流程完整，缺一步都不行</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+      <div class="spacer" aria-hidden="true"></div>
+    </section>
+
+    <!-- 02 -->
+    <section class="branch is-left" id="m02" style="--c:#059669">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">02</span>
+            <h2>排列</h2>
+            <span class="tagline">有序 · 全排列 · 阶乘</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>定义</b>
+                <ul class="sub">
+                  <li>从 n 个不同元素中取出 m（m ≤ n）个元素，按照<b>一定顺序</b>排成一列</li>
+                  <li>关键：有序——交换两个元素的位置，结果不同</li>
+                </ul>
+              </li>
+              <li><b>排列数公式</b>
+                <ul class="sub">
+                  <li><span class="f">A(n,m) = n(n−1)(n−2)…(n−m+1)</span></li>
+                  <li><span class="f">A(n,m) = n! / (n−m)!</span></li>
+                  <li>教材记号：A<sub>n</sub><sup>m</sup>，本文写作 A(n,m)</li>
+                </ul>
+              </li>
+              <li><b>全排列与阶乘</b>
+                <ul class="sub">
+                  <li>全排列 <span class="f">A(n,n) = n!</span></li>
+                  <li>规定 <span class="f">0! = 1</span></li>
+                  <li>例：<span class="f">A(5,5) = 5! = 120</span></li>
+                </ul>
+              </li>
+              <li><b>常用性质</b>
+                <ul class="sub">
+                  <li><span class="f">A(n,m) = n·A(n−1,m−1)</span></li>
+                  <li><span class="f">A(n,m) = (n−m+1)·A(n,m−1)</span></li>
+                </ul>
+              </li>
+              <li><b>典型示例</b>
+                <ul class="sub">
+                  <li>5 人中选 3 人分别担任正班长、副班长、学习委员：<span class="f">A(5,3) = 60</span> 种</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="spacer" aria-hidden="true"></div>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+    </section>
+
+    <!-- 03 -->
+    <section class="branch is-right" id="m03" style="--c:#7c3aed">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">03</span>
+            <h2>组合</h2>
+            <span class="tagline">无序 · 组合数 · 杨辉恒等式</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>定义</b>
+                <ul class="sub">
+                  <li>从 n 个不同元素中取出 m（m ≤ n）个元素合成一组，<b>不考虑顺序</b></li>
+                  <li>关键：无序——交换元素位置，结果不变</li>
+                </ul>
+              </li>
+              <li><b>组合数公式</b>
+                <ul class="sub">
+                  <li><span class="f">C(n,m) = A(n,m) / m!</span></li>
+                  <li><span class="f">C(n,m) = n! / [m!(n−m)!]</span></li>
+                </ul>
+              </li>
+              <li><b>常用性质</b>
+                <ul class="sub">
+                  <li><span class="f">C(n,m) = C(n,n−m)</span></li>
+                  <li><span class="f">C(n+1,m) = C(n,m) + C(n,m−1)</span>（杨辉恒等式）</li>
+                  <li><span class="f">C(n,0) = C(n,n) = 1</span></li>
+                </ul>
+              </li>
+              <li><b>与排列的联系</b>
+                <ul class="sub">
+                  <li><span class="f">A(n,m) = C(n,m) × m!</span>（先选后排）</li>
+                </ul>
+              </li>
+              <li><b>典型示例</b>
+                <ul class="sub">
+                  <li>5 人中选 3 人参加座谈会：<span class="f">C(5,3) = 10</span> 种</li>
+                </ul>
+              </li>
+              <li><b>判定口诀</b>
+                <ul class="sub">
+                  <li>交换任意两元素：结果改变 → 排列；结果不变 → 组合</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+      <div class="spacer" aria-hidden="true"></div>
+    </section>
+
+    <!-- 04 -->
+    <section class="branch is-left" id="m04" style="--c:#ea580c">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">04</span>
+            <h2>常用解题方法</h2>
+            <span class="tagline">优限 · 捆绑 · 插空 · 隔板 · 分组</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>特殊优先法（优限法）</b>
+                <ul class="sub">
+                  <li>优先安排特殊元素或特殊位置，再处理其余元素</li>
+                  <li>适用：有“必须”“不能”限制的排队、数字问题</li>
+                </ul>
+              </li>
+              <li><b>捆绑法</b>
+                <ul class="sub">
+                  <li>必须相邻的元素先捆绑成一个整体，参与排列</li>
+                  <li>别忘了乘上整体内部的排列数</li>
+                </ul>
+              </li>
+              <li><b>插空法</b>
+                <ul class="sub">
+                  <li>互不相邻问题：先排其余元素，再把指定元素插入空隙</li>
+                  <li>注意两端空隙也可以插入</li>
+                </ul>
+              </li>
+              <li><b>倍缩法（定序问题）</b>
+                <ul class="sub">
+                  <li>m 个元素顺序固定：先全排列，再除以 m!</li>
+                  <li>例：A、B、C 顺序一定，则排列数 ÷ 3!</li>
+                </ul>
+              </li>
+              <li><b>隔板法</b>
+                <ul class="sub">
+                  <li>n 个相同元素分成 m 组，每组至少 1 个：<span class="f">C(n−1,m−1)</span></li>
+                  <li>允许有空组：<span class="f">C(n+m−1,m−1)</span></li>
+                  <li>前提：元素相同、对象不同</li>
+                </ul>
+              </li>
+              <li><b>间接法（正难则反）</b>
+                <ul class="sub">
+                  <li>总数 − 不符合条件的个数</li>
+                  <li>适用：“至少”“至多”“不”等否定型条件</li>
+                </ul>
+              </li>
+              <li><b>分组与分配</b>
+                <ul class="sub">
+                  <li>平均分组：除以组数的阶乘</li>
+                  <li>非平均分组：直接组合相乘，不除</li>
+                  <li>例：6 本分 3 组每组 2 本 → <span class="f">C(6,2)C(4,2)C(2,2) / 3!</span></li>
+                  <li>分配问题：先分组，再排列（定向分配 / 非定向分配）</li>
+                </ul>
+              </li>
+              <li><b>容斥原理</b>
+                <ul class="sub">
+                  <li><span class="f">|A∪B| = |A| + |B| − |A∩B|</span></li>
+                  <li>多条件交叉计数时，先加后减</li>
+                </ul>
+              </li>
+              <li><b>分类讨论法</b>
+                <ul class="sub">
+                  <li>条件复杂、无法统一处理时，按统一标准分类计数</li>
+                  <li>分类标准统一，不重不漏</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="spacer" aria-hidden="true"></div>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+    </section>
+
+    <!-- 05 -->
+    <section class="branch is-right" id="m05" style="--c:#db2777">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">05</span>
+            <h2>典型题型</h2>
+            <span class="tagline">排队 · 数字 · 涂色 · 分组 · 几何</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>排队问题</b>
+                <ul class="sub">
+                  <li>特殊位置 / 特殊元素 → 优限法</li>
+                  <li>必须相邻 → 捆绑法；互不相邻 → 插空法</li>
+                  <li>顺序固定 → 倍缩法</li>
+                </ul>
+              </li>
+              <li><b>数字问题</b>
+                <ul class="sub">
+                  <li>首位不能为 0，优先处理首位或末位</li>
+                  <li>奇数 / 偶数 → 先确定末位</li>
+                  <li>分清“允许重复”与“不允许重复”</li>
+                </ul>
+              </li>
+              <li><b>涂色（染色）问题</b>
+                <ul class="sub">
+                  <li>按相邻关系依次涂色，优先涂限制最多的区域</li>
+                  <li>注意首尾区域是否相邻，避免漏算</li>
+                </ul>
+              </li>
+              <li><b>分组分配问题</b>
+                <ul class="sub">
+                  <li>平均分组除阶乘，非平均分组不除</li>
+                  <li>先分组后分配，注意对象是否有区别</li>
+                </ul>
+              </li>
+              <li><b>几何计数问题</b>
+                <ul class="sub">
+                  <li>线段、三角形计数注意共线、共面排除</li>
+                  <li>先选点，再判断是否构成图形</li>
+                </ul>
+              </li>
+              <li><b>摸球 / 选取问题</b>
+                <ul class="sub">
+                  <li>“至少”“至多” → 分类讨论或间接法</li>
+                  <li>同色 / 异色：先分类，再组合</li>
+                </ul>
+              </li>
+              <li><b>比赛 / 握手问题</b>
+                <ul class="sub">
+                  <li>单循环场次：<span class="f">C(n,2)</span></li>
+                  <li>双循环场次：<span class="f">A(n,2) = n(n−1)</span></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+      <div class="spacer" aria-hidden="true"></div>
+    </section>
+
+    <!-- 06 -->
+    <section class="branch is-left" id="m06" style="--c:#0891b2">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">06</span>
+            <h2>二项式定理</h2>
+            <span class="tagline">关联拓展 · 通项 · 系数 · 赋值法</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>二项式定理</b>
+                <ul class="sub">
+                  <li><span class="f">(a+b)<sup>n</sup> = Σ<sub>k=0</sub><sup>n</sup> C(n,k) a<sup>n−k</sup> b<sup>k</sup></span></li>
+                  <li>展开式共 <b>n+1</b> 项</li>
+                </ul>
+              </li>
+              <li><b>通项公式</b>
+                <ul class="sub">
+                  <li><span class="f">T<sub>k+1</sub> = C(n,k) a<sup>n−k</sup> b<sup>k</sup></span></li>
+                  <li>注意：k 从 0 开始，第 k+1 项对应 C(n,k)</li>
+                </ul>
+              </li>
+              <li><b>二项式系数性质</b>
+                <ul class="sub">
+                  <li>对称性：<span class="f">C(n,k) = C(n,n−k)</span></li>
+                  <li>最值：n 为偶数时，中间一项最大；n 为奇数时，中间两项相等且最大</li>
+                  <li>系数和：<span class="f">C(n,0) + C(n,1) + … + C(n,n) = 2<sup>n</sup></span></li>
+                  <li>奇数项与偶数项的二项式系数和均为 <span class="f">2<sup>n−1</sup></span></li>
+                </ul>
+              </li>
+              <li><b>赋值法</b>
+                <ul class="sub">
+                  <li>求系数和：令所有字母为 1；如 (1+x)<sup>n</sup> 中令 x = 1，得 2<sup>n</sup></li>
+                  <li>求奇偶项系数之差：令 x = −1</li>
+                  <li>求二项式系数和：令 a = b = 1</li>
+                </ul>
+              </li>
+              <li><b>易混提醒</b>
+                <ul class="sub">
+                  <li>二项式系数 C(n,k) ≠ 项的系数（含符号与常数因子）</li>
+                  <li>求“常数项”时，令字母的指数为 0</li>
+                </ul>
+              </li>
+              <li><b>应用</b>
+                <ul class="sub">
+                  <li>求指定项、常数项、有理项</li>
+                  <li>证明整除、比较大小、证明不等式</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="spacer" aria-hidden="true"></div>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+    </section>
+
+    <!-- 07 -->
+    <section class="branch is-right" id="m07" style="--c:#dc2626">
+      <article class="card">
+        <details open>
+          <summary>
+            <span class="idx">07</span>
+            <h2>易错提醒</h2>
+            <span class="tagline">避坑清单 · 逐条自检</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="card-body">
+            <ul class="points">
+              <li><b>原理混用</b>
+                <ul class="sub">
+                  <li>分类用加法、分步用乘法；先判断是“类”还是“步”</li>
+                </ul>
+              </li>
+              <li><b>有序 / 无序判断错误</b>
+                <ul class="sub">
+                  <li>交换两个元素，看结果是否改变</li>
+                </ul>
+              </li>
+              <li><b>相邻问题漏乘内部排列</b>
+                <ul class="sub">
+                  <li>捆绑后整体排列完，还要乘整体内部的排列数</li>
+                </ul>
+              </li>
+              <li><b>插空问题边界遗漏</b>
+                <ul class="sub">
+                  <li>两端空隙可以插；“相邻”与“不相邻”不要看反</li>
+                </ul>
+              </li>
+              <li><b>平均分组重复计数</b>
+                <ul class="sub">
+                  <li>平均分组必须除以组数阶乘；非平均分组不除</li>
+                </ul>
+              </li>
+              <li><b>隔板法前提忽略</b>
+                <ul class="sub">
+                  <li>只适用于“相同元素”分组，不同元素不能直接隔板</li>
+                </ul>
+              </li>
+              <li><b>数字问题忽略 0</b>
+                <ul class="sub">
+                  <li>0 不能排在首位；末位限制优先处理</li>
+                </ul>
+              </li>
+              <li><b>分类标准不统一</b>
+                <ul class="sub">
+                  <li>同一标准贯穿始终，避免重复或遗漏</li>
+                </ul>
+              </li>
+              <li><b>二项式系数与项系数混淆</b>
+                <ul class="sub">
+                  <li>C(n,k) 与含符号、常数因子的“项的系数”不同</li>
+                </ul>
+              </li>
+              <li><b>通项项数错位</b>
+                <ul class="sub">
+                  <li>T<sub>k+1</sub> 对应 C(n,k)，不要写成 C(n,k+1)</li>
+                </ul>
+              </li>
+              <li><b>涂色问题漏判相邻</b>
+                <ul class="sub">
+                  <li>首尾区域可能相邻；先涂限制最多的区域</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <div class="track" aria-hidden="true"><span class="link"></span><span class="dot"></span></div>
+      <div class="spacer" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <section class="flow" aria-label="解题流程">
+    <div class="flow-title">解 题 流 程</div>
+    <div class="flow-steps">
+      <span class="step"><i>1</i>审题：明确完成什么事</span>
+      <span class="arrow">→</span>
+      <span class="step"><i>2</i>判断有序 / 无序</span>
+      <span class="arrow">→</span>
+      <span class="step"><i>3</i>选择原理与模型</span>
+      <span class="arrow">→</span>
+      <span class="step"><i>4</i>计算并检验不重不漏</span>
+    </div>
+  </section>
+
+  <section class="takeaway">
+    <div class="takeaway-label">一 句 话 记 忆</div>
+    <p>分类用加法，分步用乘法；有序是排列，无序是组合；特殊优先、相邻捆绑、不相邻插空、平均分组除阶乘。</p>
+    <div class="sign">高中数学 · 计数原理</div>
+  </section>
+
+  <p class="note">注：文中 A(n,m)、C(n,m) 为教材记号 A<sub>n</sub><sup>m</sup>、C<sub>n</sub><sup>m</sup> 的等价写法。</p>
+
+</div>
+
+<a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+
+<script>
+  (function () {
+    var detailsList = Array.prototype.slice.call(document.querySelectorAll('details'));
+    var expandBtn = document.getElementById('expandAll');
+    var collapseBtn = document.getElementById('collapseAll');
+    var toTop = document.querySelector('.to-top');
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', function () {
+        detailsList.forEach(function (item) { item.open = true; });
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function () {
+        detailsList.forEach(function (item) { item.open = false; });
+      });
+    }
+
+    function updateToTop() {
+      if (toTop) {
+        toTop.classList.toggle('show', window.scrollY > 560);
+      }
+    }
+
+    window.addEventListener('scroll', updateToTop, { passive: true });
+    updateToTop();
+
+    window.addEventListener('beforeprint', function () {
+      detailsList.forEach(function (item) { item.open = true; });
+    });
+  })();
+</script>
+
+</body>
+</html>
